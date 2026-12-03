@@ -16,6 +16,15 @@ test('slug e tipo são válidos', () => {
   assert.ok(manifest.type in REQUIRED, `tipo inválido: ${manifest.type}`)
 })
 
+const CATEGORIES = ['payments', 'shipping', 'address', 'storage', 'marketing', 'fiscal', 'other']
+const SEMVER = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/
+
+test('versão é SemVer e a categoria é conhecida', () => {
+  assert.match(manifest.version, SEMVER)
+  if (manifest.min_oxidstore_version) assert.match(manifest.min_oxidstore_version, SEMVER)
+  if (manifest.category) assert.ok(CATEGORIES.includes(manifest.category), `categoria inválida: ${manifest.category}`)
+})
+
 test('exporta as funções exigidas pelo tipo', () => {
   const bundle = require('../dist/index.js')
   for (const name of REQUIRED[manifest.type]) assert.strictEqual(typeof bundle[name], 'function', name)

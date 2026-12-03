@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "author": "Your name",
   "type": "shipping",
+  "category": "shipping",
+  "min_oxidstore_version": "0.0.3-alpha",
+  "description": "Frete fixo por pedido (exemplo).",
   "permissions": [],
   "config_schema": [
     {

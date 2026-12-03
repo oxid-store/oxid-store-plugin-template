@@ -23,6 +23,16 @@ Ponto de partida para um plugin [OxidStore](https://github.com/oxid-store/oxid-s
 
 Os formatos de entrada e saída estão no [guia de plugins](https://github.com/oxid-store/oxid-store/blob/main/docs/PLUGINS_GUIDE.md) e em `core/src/plugins/traits.rs`. Exemplo real de `address`: [oxid-store-plugin-viacep](https://github.com/oxid-store/oxid-store-plugin-viacep).
 
+## Categoria e versão
+
+| Campo | Regra |
+| :--- | :--- |
+| `version` | Obrigatório, SemVer (`1.2.0`). Aumente a cada mudança: a mesma versão com outro conteúdo é recusada. |
+| `category` | `payments`, `shipping`, `address`, `storage`, `marketing`, `fiscal` ou `other`. Sem o campo, vem do `type`. |
+| `min_oxidstore_version` | Opcional. O OxidStore mais antigo que isso recusa o pacote. |
+
+O Admin guarda as 5 últimas versões e permite restaurar qualquer uma.
+
 ## Limites do sandbox
 
 - Runtime QuickJS: sem APIs do Node.
