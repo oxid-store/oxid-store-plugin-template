@@ -1,0 +1,18 @@
+{
+  "slug": "my-plugin",
+  "name": "My Plugin",
+  "version": "0.1.0",
+  "author": "Your name",
+  "type": "shipping",
+  "permissions": [],
+  "config_schema": [
+    {
+      "key": "flat_price_cents",
+      "label": "Preço fixo do frete (centavos)",
+      "type": "number",
+      "required": true,
+      "default": 1990,
+      "description": "Valor cobrado por pedido"
+    }
+  ]
+}

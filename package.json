@@ -1,0 +1,16 @@
+{
+  "name": "oxid-store-plugin-template",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "./build.sh",
+    "typecheck": "tsc --noEmit",
+    "bundle": "esbuild src/index.ts --bundle --format=cjs --target=es2020 --outfile=dist/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@extism/js-pdk": "1.1.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
